@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>India Recipe Finder — ingredient-only mode</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="app" aria-live="polite">
+    <!-- Splash -->
+    <section id="splash" class="screen splash" role="dialog" aria-label="Splash">
+      <div class="splash-content" role="img" aria-label="Vegetable background">
+        <h1 id="splash-title" class="splash-title">Welcome to INDIAN RECIPE FINDER</h1>
+        <div class="loading" aria-hidden="false" aria-live="polite" aria-label="Loading">
+          <span class="dot">•</span><span class="dot">•</span><span class="dot">•</span>
+        </div>
+        <div class="splash-actions">
+          <button id="splash-speak" class="btn speak" aria-label="Speak welcome">🔊</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Language -->
+    <section id="lang-screen" class="screen hidden" role="region" aria-label="Language selection">
+      <div class="card small" role="tablist" aria-label="Language choices">
+        <div class="card-header-inline">
+          <h2 data-i18n="choose_language">Choose language</h2>
+          <button id="speak-lang" class="btn speak" aria-label="Speak language screen">🔊</button>
+        </div>
+        <div class="lang-grid" role="tablist" aria-label="Language choices">
+          <button class="btn large" id="lang-en" data-lang="en" role="tab" aria-selected="false">English</button>
+          <button class="btn large" id="lang-te" data-lang="te" role="tab" aria-selected="false">తెలుగు</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ingredients (Screen 3) - NOTE: bottle gourd & mullakai hidden visually on this screen -->
+    <section id="ingredients-screen" class="screen hidden" role="region" aria-label="Ingredients">
+      <div class="card" role="region" aria-labelledby="ing-label">
+        <div class="card-header-inline">
+          <h2 id="ing-label" data-i18n="enter_ingredients">Enter ingredients</h2>
+          <button id="speak-ingredients" class="btn speak" aria-label="Speak ingredients screen">🔊</button>
+        </div>
+        <p class="muted" id="ingredient-hint" data-i18n="ingredients_hint">Type comma-separated or add one-by-one. Quick taps available.</p>
+
+        <div class="input-row" aria-label="Ingredient input">
+          <label class="sr-only" for="ingredient-input">Ingredients</label>
+          <input id="ingredient-input" placeholder="e.g., tomato, onion, potato" aria-label="Enter ingredients" />
+          <button id="add-ingredient" class="btn" aria-label="Add ingredient">Add</button>
+        </div>
+
+        <div id="chip-list" class="chip-list" role="list" aria-label="Entered ingredients"></div>
+
+        <div class="quick-suggestions" id="quick-suggestions" aria-hidden="false" aria-label="Quick suggestions"></div>
+
+        <div class="row space-between">
+          <button id="back-to-language" class="btn" data-i18n="back">Back</button>
+          <div class="flex-space"></div>
+          <button id="to-state" class="btn primary" data-i18n="continue">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- State Selection -->
+    <section id="state-screen" class="screen hidden" role="region" aria-label="State selection">
+      <div class="card" role="group" aria-labelledby="state-label">
+        <div class="card-header-inline">
+          <h2 id="state-label" data-i18n="choose_state">Choose a state style</h2>
+          <button id="speak-state" class="btn speak" aria-label="Speak state screen">🔊</button>
+        </div>
+        <label for="state-select" class="sr-only">State</label>
+        <select id="state-select" aria-label="State selection">
+          <option value="All">All states</option>
+          <option>Andhra Pradesh</option>
+          <option>Tamil Nadu</option>
+          <option>Kerala</option>
+          <option>Karnataka</option>
+          <option>Punjab</option>
+          <option>Maharashtra</option>
+          <option>Gujarat</option>
+          <option>West Bengal</option>
+          <option>Rajasthan</option>
+        </select>
+        <p class="muted" data-i18n="state_hint">Filter by regional style (optional)</p>
+        <div class="row space-between">
+          <button id="back-to-ingredients" class="btn" data-i18n="back">Back</button>
+          <button id="find-recipes" class="btn primary" data-i18n="find_recipes">Find recipes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results-screen" class="screen hidden" role="region" aria-label="Recipe results">
+      <div class="card large" role="region" aria-labelledby="results-label">
+        <div class="card-header-inline">
+          <h2 id="results-label" data-i18n="results_header">You have: <span id="have-list"></span></h2>
+          <button id="speak-results" class="btn speak" aria-label="Speak results">🔊</button>
+        </div>
+        <p id="results-sub" class="muted" data-i18n="results_sub">Recipes matching all mandatory ingredients (staples allowed)</p>
+
+        <div id="results-list" class="results-list" role="list" aria-label="Matching recipes"></div>
+
+        <div id="no-results" class="hidden" role="status" aria-live="polite">
+          <p data-i18n="no_matches">No matches found. Try adding: </p>
+          <div id="suggestions-no-match"></div>
+        </div>
+
+        <div class="row space-between">
+          <button id="back-to-ingredients-2" class="btn" data-i18n="edit_ingredients">Edit ingredients</button>
+          <button id="clear-ingredients" class="btn" data-i18n="clear">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recipe Detail -->
+    <section id="detail-screen" class="screen hidden" role="region" aria-label="Recipe detail">
+      <div class="card large" role="document">
+        <div class="card-header-inline">
+          <h2 id="detail-name"></h2>
+          <button id="speak-detail" class="btn speak" aria-label="Speak recipe detail">🔊</button>
+        </div>
+        <p id="detail-desc" class="muted"></p>
+        <div class="tags" id="detail-tags" aria-hidden="false"></div>
+
+        <div class="scale-row">
+          <label for="people" data-i18n="how_many">How many people?</label>
+          <input id="people" type="number" min="1" value="2" aria-label="Number of people" />
+        </div>
+
+        <section aria-label="Ingredients detail">
+          <h3 data-i18n="ingredients">Ingredients</h3>
+          <ul id="ingredient-details" class="ingredient-details"></ul>
+        </section>
+
+        <section aria-label="Steps full">
+          <h3 data-i18n="steps">Steps (Full)</h3>
+          <ol id="steps-list" class="steps-list"></ol>
+        </section>
+
+        <div class="row space-between">
+          <button id="back-results" class="btn" data-i18n="back">Back</button>
+          <button id="start-cook" class="btn primary" data-i18n="start_cooking">Start cooking</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cooking Mode -->
+    <section id="cooking-screen" class="screen hidden" role="region" aria-label="Cooking mode">
+      <div class="card large" role="region">
+        <div class="card-header-inline">
+          <h2 id="cook-title" data-i18n="cooking_mode">Cooking</h2>
+          <button id="speak-cook" class="btn speak" aria-label="Speak current step">🔊</button>
+        </div>
+        <p id="cook-progress" class="muted">Step <span id="step-index">1</span> of <span id="step-total">1</span></p>
+        <div id="total-remaining" class="muted" aria-live="polite"></div>
+
+        <div class="cook-step" role="region" aria-labelledby="cook-step-text">
+          <h3 id="cook-step-text"></h3>
+          <div class="flame" id="cook-flame" aria-hidden="false"></div>
+          <p id="cook-tip" class="muted"></p>
+
+          <div class="timer" aria-live="polite">
+            <div id="timer-display">00:00</div>
+            <div class="timer-controls">
+              <button id="timer-start" class="btn" data-i18n="start_timer">Start</button>
+              <button id="timer-pause" class="btn" data-i18n="pause">Pause</button>
+              <button id="timer-skip" class="btn" data-i18n="skip_step">Skip step</button>
+              <button id="timer-done" class="btn" data-i18n="mark_done">Mark done</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row space-between">
+          <button id="exit-cook" class="btn" data-i18n="exit">Exit</button>
+          <div id="cook-actions" class="muted" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+      <div class="small muted">India Recipe Finder — ingredient-only mode</div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
